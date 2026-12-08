@@ -1,0 +1,26 @@
+name: sync-site
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+permissions:
+  contents: write
+concurrency: sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull latest UI from Apps Script and keep it warm
+        run: |
+          curl -sSfL --retry 3 "https://script.google.com/macros/s/AKfycbxSuKL1d9X7N_uQ8wObdoSMWkOc1MlCXDm6lUM6Wud_kt7KVUQaYW50BTmOs6FRS9vLNQ/exec?raw=ui" -o new.html
+          test "$(wc -c < new.html)" -gt 100000
+          grep -q 'rouadfes' new.html
+          grep -q 'google.script.run' new.html
+          if cmp -s new.html index.html; then echo "no change"; rm new.html; exit 0; fi
+          mv new.html index.html
+          git config user.name "rouad-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Sync site from app"
+          git push
