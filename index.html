@@ -10,7 +10,12 @@ function call(fn,args,ok,ko){fetch(U,{method:'POST',body:JSON.stringify({fn:fn,a
 function mk(ok,ko){return new Proxy({},{get:function(_,k){if(k==='withSuccessHandler')return function(f){return mk(f,ko)};if(k==='withFailureHandler')return function(f){return mk(ok,f)};return function(){call(k,[].slice.call(arguments),ok,ko)}}})}
 window.google={script:{run:mk(null,null)}};})();</script>
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
-<title>فضاء الرواد</title>
+<title>جمعية رواد التربية والتخييم – فرع فاس المدينة | رواد فاس</title>
+<meta name="description" content="الموقع الرسمي لجمعية رواد التربية والتخييم، فرع فاس المدينة: الانخراط، الأنشطة، التخييم، اللجان والتواصل مع المكتب. Rouad Fes Medina.">
+<meta property="og:title" content="جمعية رواد التربية والتخييم – فرع فاس المدينة">
+<meta property="og:description" content="الانخراط، الأنشطة، التخييم واللجان. سجّل معانا فرواد فاس.">
+<meta property="og:url" content="https://rouadfes.org/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_MA">
+<link rel="canonical" href="https://rouadfes.org/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -382,6 +387,7 @@ nav .in{max-width:520px;background:color-mix(in srgb,var(--card) 96%,transparent
   <h2>ملفي <span class="chip c-nv"><svg class="i"><use href="#i-lock"/></svg>كيبان غير ليك وللمكتب</span></h2>
   <div id="file"></div>
   <button class="btn g w" id="fixOpen"><svg class="i"><use href="#i-edit"/></svg>طلب تصحيح معلومة</button>
+  <button class="btn g w" id="chgBtn" style="margin-top:10px">🔑 بدّل الكود ديالي</button>
   <button class="btn g w" id="logout" style="margin-top:10px"><svg class="i"><use href="#i-out"/></svg>خروج</button>
  </div>
 </section>
@@ -488,6 +494,12 @@ function setMe(me){ME=me;$('#login').hidden=!!me;$('#meIn').hidden=!me;document.
 $('#code').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,6));
 $('#login').onsubmit=e=>{e.preventDefault();const b=$('#loginBtn');b.classList.add('loading');b.textContent='كنتأكدو…';
  api('login',$('#ph').value,$('#code').value).then(r=>{token=r.token;ls.set('rouad_tok',token);setMe(r.me);toast('مرحبا '+(r.me.name.split(' ')[0]||''));if(r.me.role!=='member')loadBureau()}).catch(fail).finally(()=>{b.classList.remove('loading');b.textContent='دخول'})};
+$('#chgBtn').onclick=()=>{openSheet(`<h3 style="font-size:19px">بدّل الكود ديالك</h3><p class="mute" style="margin:4px 0 12px;font-size:13.5px">الكود الجديد: 6 حتى 20 حرف ولا رقم، بلا فراغات. الحروف الكبيرة والصغيرة ماشي بحال بحال.</p>
+<form id="chgF" class="form" style="display:grid;gap:10px"><label>الكود الحالي<input id="cOld" type="password" autocomplete="current-password" required></label><label>الكود الجديد<input id="cNew" type="password" autocomplete="new-password" minlength="6" maxlength="20" required></label><label>عاود الكود الجديد<input id="cNew2" type="password" autocomplete="new-password" required></label>
+<button class="btn y w" id="chgGo">بدّل الكود</button><button type="button" class="btn g w" data-close>سدّ</button></form>`);
+ $('#chgF').onsubmit=e=>{e.preventDefault();const o=$('#cOld').value.trim(),n=$('#cNew').value.trim(),n2=$('#cNew2').value.trim();
+  if(!/^[A-Za-z0-9]{6,20}$/.test(n))return toast('الكود خاصو 6 حتى 20 حرف ولا رقم',true);if(n!==n2)return toast('الكود الجديد ماشي بحال بحال فالجوج',true);
+  const b=$('#chgGo');b.classList.add('loading');api('changeCode',token,o,n).then(()=>{sheet.classList.remove('on');toast('تبدّل الكود ✓ من دابا دخل بالكود الجديد')}).catch(e=>{b.classList.remove('loading');fail(e)})}};
 $('#logout').onclick=()=>{api('logout',token).catch(()=>{});setMe(null);scrollTo(0,0)};
 $('#fixOpen').onclick=()=>{openSheet(`<form class="form" id="fixForm"><h3 style="font-size:19px">طلب تصحيح معلومة</h3><div class="mute">المكتب غادي يتأكد ويبدّلها.</div><label for="fixF">المعلومة</label><select id="fixF">${ME.file.flatMap(f=>f[1]).map(r=>`<option>${esc(r[0])}</option>`).join('')}</select><label for="fixV">الصحيح هو</label><input id="fixV" required><button class="btn w" style="margin-top:14px">صيفط الطلب</button></form>`);
  $('#fixForm').onsubmit=e=>{e.preventDefault();api('requestFix',token,$('#fixF').value,$('#fixV').value).then(()=>{closeSheet();toast('توصل المكتب بالطلب')}).catch(fail)}};
@@ -537,9 +549,10 @@ function memSheet(m){const canPay=['president','treasurer'].includes(ME.role);
  const tg=(f,on,lbl)=>`<div class="kv"><span>${lbl}</span><button class="chip ${on?'c-ok':'c-no'}" style="border:0;min-height:36px;cursor:pointer" data-flag="${f}" data-val="${on?0:1}">${on?I('check')+'نعم':'لا · بدّل'}</button></div>`;
  openSheet(`<div style="text-align:center"><span class="av" id="mAv" style="background:#13216b;width:64px;height:64px;font-size:26px;margin:0 auto;overflow:hidden">${m._ph?`<img src="${m._ph}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(m.name.trim()[0]||'؟')}</span><h3 style="font-size:20px;margin-top:8px">${esc(m.name)}</h3><div class="mute">${esc(m.no)} · ${esc(m.age)} · ${esc(m.job)}</div></div>
  <div class="card" style="margin-top:14px;box-shadow:none">${canPay?tg('paid',m.paid,'واجب الانخراط ('+PUB.fee+' درهم)'):`<div class="kv"><span>الواجب</span><b>${m.paid?'مؤدّى':'غير مؤدّى'}</b></div>`}${tg('photos',m.photos,'صورتين شمسيتين')}${tg('cin_copy',m.cin,'نسخة البطاقة الوطنية')}
- <div class="kv"><span>الهاتف</span><b><bdi dir="ltr">${esc(m.phone)}</bdi></b></div>${m.code?`<div class="kv"><span>الكود الشخصي</span><b class="code">${esc(m.code)}</b></div>`:''}</div>
+ <div class="kv"><span>الهاتف</span><b><bdi dir="ltr">${esc(m.phone)}</bdi></b></div>${m.code?`<div class="kv"><span>الكود الشخصي</span><b class="code">${esc(m.code)}</b></div>`:(m.own?`<div class="kv"><span>الكود الشخصي</span><b class="mute">بدّلو المنخرط</b></div>`:'')}</div>
  ${cmBlock(m)}
- <div style="display:grid;gap:8px;margin-top:10px">${m.code?`<a class="btn y w" href="${wa}" target="_blank" rel="noopener">${I('phone')}صيفط ليه الكود فواتساب</a>`:''}<button class="btn g w" data-close>سدّ</button></div>`);
+ <div style="display:grid;gap:8px;margin-top:10px">${m.code?`<a class="btn y w" href="${wa}" target="_blank" rel="noopener">${I('phone')}صيفط ليه الكود فواتساب</a>`:''}${ME&&ME.role==='president'?`<button class="btn g w" id="rstBtn">🔄 عاود الكود (نسا الكود)</button>`:''}<button class="btn g w" data-close>سدّ</button></div>`);
+ if($('#rstBtn'))$('#rstBtn').onclick=()=>{const b=$('#rstBtn');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='متأكد؟ كليكي مرة أخرى';return}b.classList.add('loading');api('resetCode',token,m.phone).then(c=>{m.code=c;m.own=false;toast('تعطى كود جديد ✓');renderBureau();memSheet(m)}).catch(e=>{b.classList.remove('loading');fail(e)})};
  if($('#asgBtn'))$('#asgBtn').onclick=()=>{const v=$('#asg').value,b=$('#asgBtn');b.classList.add('loading');api('assignCommittee',token,m.phone,v).then(()=>{m.a=v;toast(v?'تحددات اللجنة':'تحيّد التعيين');renderBureau();memSheet(m)}).catch(e=>{b.classList.remove('loading');fail(e)})};
  if(m.hasPhoto&&!m._ph)api('getPhoto',token,m.phone).then(p=>{if(p){m._ph=p;const a=$('#mAv');if(a)a.innerHTML=`<img src="${p}" alt="" style="width:100%;height:100%;object-fit:cover">`}}).catch(()=>{});
  $('#sheetBody').onclick=e=>{const b=e.target.closest('[data-flag]');if(!b)return;const f=b.dataset.flag,v=b.dataset.val==='1';b.classList.add('loading');
