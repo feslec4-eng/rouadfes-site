@@ -518,7 +518,8 @@ $('#bellBtn').onclick=()=>openSheet(`<h3 style="font-size:19px;margin-bottom:8px
 
 /* ---------- member ---------- */
 function setMe(me){ME=me;$('#login').hidden=!!me;$('#meIn').hidden=!me;document.body.dataset.b=me&&me.role!=='member'?'1':'0';$('#anaBtn').hidden=!(me&&me.role==='president');
- if(!me){token=null;ls.set('rouad_tok',null);HEAD.me=['حسابي','ادخل لعرض ملفك'];setHead(document.body.dataset.v);renderHome();return}
+ if(!me){token=null;ls.set('rouad_tok',null);ls.set('rouad_me',null);HEAD.me=['حسابي','ادخل لعرض ملفك'];setHead(document.body.dataset.v);renderHome();return}
+ try{ls.set('rouad_me',JSON.stringify(me))}catch(e){}
  HEAD.me=['مرحبًا '+(me.name.split(' ')[0]||''),'بطاقتك وملفك الشخصي'];
  $('#meName').textContent=me.name||'—';renderPhoto();$('#meNo').textContent=me.no||'';$('#roleChip').textContent=me.roleName;
  $('#payV').innerHTML=me.exempt?`<span style="color:light-dark(#137a35,#5fd98a)">${I('check')} معفى</span>`:me.paid?`<span style="color:light-dark(#137a35,#5fd98a)">${I('check')} مؤدّى</span>`:`<span style="color:light-dark(#b01c22,#ff8a8e)">غير مؤدّى</span>`;
@@ -778,10 +779,10 @@ function ptHtml(){const L=PTL,P=L.filter(x=>x.status==='شريك');return `<h3 s
 function loadPt(){api('getPartners',token).then(L=>{PTL=L;const n=L.filter(x=>x.status==='جديد').length,p=L.filter(x=>x.status==='شريك').length;$('#ptN').hidden=!n;$('#ptN').textContent=n+' جديد';$('#ptSub').textContent=(p?p+' شريك · ':'')+(L.length?L.length+' طلب في المجموع':'الشركاء وطلبات الشراكة الواردة من الموقع')}).catch(()=>{})}
 $('#ptAdmin').onclick=()=>{openSheet('<div class="mute">جارٍ تحميل الطلبات…</div>');api('getPartners',token).then(L=>{PTL=L;openSheet(ptHtml())}).catch(e=>openSheet('<div class="mute">'+esc(e.message)+'</div>'))};
 document.addEventListener('change',e=>{const s=e.target.closest('[data-pst]');if(!s)return;api('setPartnerStatus',token,s.dataset.pst,s.value).then(L=>{PTL=L;openSheet(ptHtml());loadPt();toast('تم تغيير الحالة')}).catch(fail)});
-setMe(null);go('home');
+const T0=token,M0=ls.get('rouad_me');setMe(null);go('home');token=T0;if(T0){ls.set('rouad_tok',T0);if(M0)ls.set('rouad_me',M0)}
 try{const c=JSON.parse(ls.get('rouad_pub')||'null');if(c&&c.news){PUB=c;renderHome()}}catch(e){}
 api('getPublic').then(p=>{PUB=p;ls.set('rouad_pub',JSON.stringify(p));renderHome()}).catch(fail);
-if(token){const t=token;api('getMe',t).then(me=>{token=t;ls.set('rouad_tok',t);setMe(me)}).catch(()=>{})}
+if(token){const t=token;try{const cm=JSON.parse(ls.get('rouad_me')||'null');if(cm&&cm.phone)setMe(cm)}catch(e){}api('getMe',t).then(me=>{token=t;ls.set('rouad_tok',t);setMe(me);if(me.role!=='member'&&typeof loadBureau==='function')loadBureau()}).catch(()=>{})}
 }
 </script>
 <script>
