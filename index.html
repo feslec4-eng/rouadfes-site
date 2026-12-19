@@ -323,25 +323,26 @@ html[dir=ltr] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-se
 .brd .br{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.brd .br b{flex:1;font-size:14px}.brd .rk{width:28px;text-align:center;font-weight:800}
 </style>
 <style id="xcard">
-.xcard{background:#fff;color:#0a1033;aspect-ratio:1.586;border-radius:16px;padding:16px 18px 0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;box-shadow:0 22px 50px rgba(0,0,0,.45);border:0}
+.xcard{background:#fff;color:#0a1033;aspect-ratio:1.586;border-radius:16px;padding:14px 16px 0;display:grid;grid-template-rows:auto 1fr auto auto;gap:6px;overflow:hidden;position:relative;box-shadow:0 22px 50px rgba(0,0,0,.45);border:0;container-type:inline-size}
 .xcard::before,.xcard::after{display:none}
-.xc-str{position:absolute;top:-30px;left:-40px;width:190px;height:110px;transform:rotate(-24deg);background:linear-gradient(180deg,transparent 0 20%,#e3161f 20% 32%,transparent 32% 40%,#ffd21f 40% 52%,transparent 52% 60%,#1f9e46 60% 72%,transparent 72%);opacity:.95;pointer-events:none}
-.xc-wm{position:absolute;left:50%;top:54%;width:42%;transform:translate(-50%,-50%);opacity:.05;filter:grayscale(1);pointer-events:none}
-.xc-top{display:flex;align-items:center;gap:10px;position:relative}
-.xc-lg{width:36px;height:42px;object-fit:contain}
-.xc-org{line-height:1.25;flex:1}.xc-org b{display:block;font-size:12.5px;color:#1a2f8c}.xc-org span{font-size:11px;color:#5a6290;font-weight:700}
-.xc-badge{background:#1a2f8c;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:5px 9px;text-align:center;line-height:1.25;margin-inline-start:auto;position:relative;z-index:1}.xc-badge small{display:block;color:#ffd21f;font-size:10px}
-.xc-mid{display:flex;align-items:center;gap:12px;position:relative}
-.xcard .avatar{width:64px;height:64px;border:3px solid #ffd21f;background:#eef1fb;color:#1a2f8c;font-size:24px;flex:none}
+.xc-str{position:absolute;top:-34px;inset-inline-end:-46px;width:180px;height:104px;transform:rotate(-24deg);background:linear-gradient(180deg,transparent 0 22%,#e3161f 22% 34%,transparent 34% 42%,#ffd21f 42% 54%,transparent 54% 62%,#1f9e46 62% 74%,transparent 74%);pointer-events:none}
+html[dir=ltr] .xc-str{transform:rotate(24deg)}
+.xc-wm{position:absolute;left:50%;top:52%;width:40%;transform:translate(-50%,-50%);opacity:.05;filter:grayscale(1);pointer-events:none}
+.xc-top{display:flex;align-items:center;gap:9px;position:relative;min-width:0}
+.xc-lg{width:32px;height:38px;object-fit:contain;flex:none}
+.xc-org{line-height:1.3;flex:1;min-width:0;text-align:start}.xc-org b{display:block;font-size:clamp(9.5px,3.3cqi,13.5px);color:#1a2f8c;white-space:nowrap;overflow:hidden}.xc-org span{display:block;font-size:clamp(8.5px,2.7cqi,11px);color:#5a6290;font-weight:700;white-space:nowrap;font-family:system-ui,sans-serif}
+.xc-badge{background:#1a2f8c;color:#fff;font-size:10.5px;font-weight:800;border-radius:6px;padding:4px 8px;text-align:center;line-height:1.25;flex:none;position:relative;z-index:1;white-space:nowrap}.xc-badge small{display:block;color:#ffd21f;font-size:10px}
+.xc-who{display:flex;align-items:center;gap:12px;position:relative;min-width:0}
+.xcard .avatar{width:clamp(50px,16cqi,84px);height:clamp(50px,16cqi,84px);border:3px solid #ffd21f;background:#eef1fb;color:#1a2f8c;font-size:22px;flex:none}
 .xcard .camb{border-color:#fff}
 .xc-id{flex:1;min-width:0}
-.xcard .nm{font-size:clamp(17px,5vw,21px);font-weight:800;line-height:1.2;color:#0a1033;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.xc-role{display:inline-block;font-size:10.5px;font-weight:800;color:#1a2f8c;background:#ffd21f;border-radius:4px;padding:1px 7px;margin-top:3px}
-.xc-f{display:flex;gap:14px;margin-top:8px}.xc-f div{min-width:0}.xc-f span{display:block;font-size:9.5px;color:#6a7199;font-weight:700;white-space:nowrap}.xc-f b{display:block;font-size:14px;font-weight:800;color:#0a1033;direction:ltr;text-align:start;letter-spacing:.5px;font-family:ui-monospace,Menlo,monospace}
-.xc-qr{width:80px;height:80px;flex:none;background:#fff;border:1.5px solid #e3e6f3;border-radius:8px;padding:4px;display:grid;place-items:center}.xc-qr svg{width:100%;height:100%;display:block}
-.xc-foot{margin:0 -18px;background:#0d1a55;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 18px;font-size:11px;font-weight:700;position:relative;border-top:3px solid #ffd21f}
-.xc-foot #cardSt{font-size:10.5px;border-radius:4px;padding:1px 8px}.xc-foot .ok{background:#1f9e46}.xc-foot .no{background:#e3161f}
-@media (min-width:960px){.xcard{max-width:520px;margin-inline:auto;padding:22px 26px 0}.xc-foot{margin:0 -26px;padding:8px 26px}.xc-qr{width:104px;height:104px}.xcard .avatar{width:84px;height:84px}.xc-org b{font-size:14px}.xc-f b{font-size:16px}}
+.xcard .nm{font-size:22px;font-weight:800;line-height:1.2;color:#0a1033;white-space:nowrap;overflow:hidden;text-align:start}
+.xc-role{display:inline-block;font-size:10.5px;font-weight:800;color:#1a2f8c;background:#ffd21f;border-radius:4px;padding:1px 7px;margin-top:4px;white-space:nowrap}
+.xc-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;min-width:0}
+.xc-f{display:flex;gap:clamp(10px,4cqi,22px);min-width:0;padding-bottom:4px}.xc-f div{min-width:0}.xc-f span{display:block;font-size:9.5px;color:#6a7199;font-weight:700;white-space:nowrap}.xc-f b{display:block;font-size:clamp(11px,3.6cqi,16px);font-weight:800;color:#0a1033;direction:ltr;unicode-bidi:isolate;text-align:start;white-space:nowrap;letter-spacing:.3px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.xc-qr{width:clamp(62px,20cqi,104px);aspect-ratio:1;flex:none;background:#fff;border:1.5px solid #e3e6f3;border-radius:8px;padding:4px;display:grid;place-items:center;margin-bottom:6px}.xc-qr svg{width:100%;height:100%;display:block}
+.xc-foot{margin:0 -16px;background:#0d1a55;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 16px;font-size:10.5px;font-weight:700;position:relative;border-top:3px solid #ffd21f;white-space:nowrap}
+@media (min-width:960px){.xcard{max-width:540px;margin-inline:auto;padding:20px 24px 0}.xc-foot{margin:0 -24px;padding:7px 24px}}
 .vcard{text-align:center}.vcard .vs{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:4px auto 10px;font-size:30px}
 .vcard .vs.ok{background:#1f9e4626;color:#5fd98a}.vcard .vs.no{background:#e3161f26;color:#ff8a8e}
 .vcard h3{font-size:21px;margin:0}.vcard .kv{text-align:start}
@@ -429,7 +430,7 @@ nav{background:rgba(8,12,40,.9);border-top:1px solid var(--line);backdrop-filter
 .xs-nav svg.i{width:30px;height:30px;stroke-width:1.6}
 .xs-prev{right:10px}.xs-prev svg{transform:scaleX(-1)}
 .xs-next{left:10px}
-.xs-dots{position:absolute;z-index:3;bottom:26px;right:22px;display:flex;gap:6px}
+.xs-dots{position:absolute;z-index:3;bottom:26px;inset-inline-start:22px;display:flex;gap:6px}
 .xs-dots button{width:22px;height:4px;border-radius:4px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .3s,background .3s}
 .xs-dots button.on{width:40px;background:var(--sun)}
 
@@ -498,6 +499,8 @@ nav{background:rgba(8,12,40,.9);border-top:1px solid var(--line);backdrop-filter
 .tp3{background:rgba(255,255,255,.05)}
 .tp3.r1{background:linear-gradient(180deg,#ffd21f40,rgba(255,255,255,.04))}
 
+/* rows: keep first card off the edge when snapping */
+.xposters,#landing .cmx,#news{scroll-padding-inline:var(--pad)}
 /* track detail sheet */
 .xsh img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 65%;border-radius:8px;margin-bottom:14px}
 .xsh h3{font-size:21px;margin:2px 0 10px}
@@ -539,7 +542,7 @@ body:not([data-b="1"]) nav .in{display:flex}
 .xs-cta .btn{flex:0 0 auto;min-width:190px}
 .xs-nav{display:grid}
 .xs-prev{right:8px}.xs-next{left:8px}
-.xs-dots{right:var(--pad);bottom:40px}
+.xs-dots{inset-inline-start:var(--pad);bottom:40px}
 /* rows */
 .xrow{margin-top:56px}
 .xh h2{font-size:24px}
@@ -562,10 +565,17 @@ body:not([data-b="1"]) nav .in{display:flex}
 #pubEnd{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 }
+@media (min-width:960px){
+html[dir=ltr] .xs-im{inset:0 0 0 auto}
+html[dir=ltr] .xs:after{background:linear-gradient(90deg,#0a1033 0%,#0a1033 34%,rgba(10,16,51,.78) 46%,rgba(10,16,51,.1) 72%,rgba(10,16,51,.35) 100%),linear-gradient(0deg,#0a1033 0%,transparent 26%),linear-gradient(180deg,rgba(10,16,51,.7) 0%,transparent 22%)}
+html[dir=ltr] .xs h1{font-size:clamp(38px,3.4vw,52px)}
+html[dir=ltr] .xs-tx{inset:0 auto 0 var(--pad)}
+
+}
 @media (min-width:1180px){
 [data-pub="1"] .xcta{display:flex}
 }
-@media (min-width:960px) and (max-width:1100px){.bar .t small{display:none}nav{padding-inline-start:calc(var(--pad) + 190px)}.tab{padding:0 9px;font-size:15px}}
+@media (min-width:960px){.bar .t small{display:none}}@media (min-width:960px) and (max-width:1100px){nav{padding-inline-start:calc(var(--pad) + 190px)}.tab{padding:0 9px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.xs,.xs-im,.xp,.xp img{transition:none}}
 </style>
 
@@ -671,14 +681,16 @@ body:not([data-b="1"]) nav .in{display:flex}
  <div id="meIn" hidden>
   <div class="mcard xcard">
    <i class="xc-str" aria-hidden="true"></i><img class="xc-wm" data-logo src="" alt="" aria-hidden="true">
-   <div class="xc-top"><img class="xc-lg" data-logo src="" alt=""><div class="xc-org"><b>جمعية رواد التربية والتخييم</b><span>فرع فاس المدينة</span></div><div class="xc-badge">بطاقة منخرط<small>2026 – 2027</small></div></div>
-   <div class="xc-mid">
+   <div class="xc-top"><img class="xc-lg" data-logo src="" alt=""><div class="xc-org" data-notr><b lang="ar" dir="rtl">جمعية رواد التربية والتخييم</b><span><bdi lang="ar">فرع فاس المدينة</bdi> · <bdi lang="fr">Section Fès Médina</bdi></span></div><div class="xc-badge">بطاقة منخرط<small data-notr dir="ltr">2026 – 2027</small></div></div>
+   <div class="xc-who">
     <label class="avatar" id="avatar" title="غيّر الصورة" style="cursor:pointer"><span id="avTxt"></span><input type="file" id="photoIn" accept="image/*" hidden><span class="camb"><svg class="i" style="width:14px;height:14px;stroke-width:2.4"><use href="#i-plus"/></svg></span></label>
-    <div class="xc-id"><div class="nm" id="meName" data-notr></div><span class="xc-role" id="roleChip"></span>
-     <div class="xc-f"><div><span>رقم البطاقة الوطنية</span><b id="meCin" data-notr>—</b></div><div><span>رقم الانخراط</span><b id="meNo" data-notr></b></div></div></div>
+    <div class="xc-id"><div class="nm" id="meName" data-notr dir="auto"></div><span class="xc-role" id="roleChip"></span></div>
+   </div>
+   <div class="xc-bot">
+    <div class="xc-f"><div><span>رقم البطاقة الوطنية</span><b id="meCin" data-notr>—</b></div><div><span>رقم الانخراط</span><b id="meNo" data-notr></b></div></div>
     <div class="xc-qr" id="cardQr" aria-label="رمز QR الخاص بالبطاقة"></div>
    </div>
-   <div class="xc-foot"><span>rouadfes.org</span><span>تربية • تخييم • مواطنة</span></div>
+   <div class="xc-foot"><span data-notr>rouadfes.org</span><span>تربية • تخييم • مواطنة</span></div>
   </div>
   <button type="button" class="link" id="cinEdit" hidden style="display:block;margin:10px auto 0">أضف رقم بطاقتك الوطنية إلى البطاقة</button>
   <div class="card" id="photoHint" style="margin-top:12px"><div class="photoRow"><span class="ic" style="width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--acc);display:grid;place-items:center"><svg class="i"><use href="#i-user"/></svg></span><div class="tx" style="flex:1"><b>أضف صورتك (اختياري)</b><div class="mute">تظهر في بطاقتك ولدى المكتب فقط.</div></div><button class="btn sm" id="photoBtn" type="button">أضف</button></div></div>
@@ -794,7 +806,7 @@ $('#bellBtn').onclick=()=>openSheet(`<h3 style="font-size:19px;margin-bottom:8px
 function setMe(me){ME=me;$('#login').hidden=!!me;$('#meIn').hidden=!me;document.body.dataset.b=me&&me.role!=='member'?'1':'0';$('#anaBtn').hidden=!(me&&me.role==='president');
  if(!me){token=null;ls.set('rouad_tok',null);ls.set('rouad_me',null);HEAD.me=['حسابي','ادخل لعرض ملفك'];setHead(document.body.dataset.v);renderHome();return}
  try{ls.set('rouad_me',JSON.stringify(me))}catch(e){}
- HEAD.me=['مرحبًا '+(me.name.split(' ')[0]||''),'بطاقتك وملفك الشخصي'];
+ HEAD.me=['مرحبًا '+((w=>/^(عبد|abd|abdel)$/i.test(w[0]||'')&&w[1]?w[0]+' '+w[1]:(w[0]||''))(me.name.trim().split(/\s+/))),'بطاقتك وملفك الشخصي'];
  $('#meName').textContent=me.name||'—';renderPhoto();$('#meNo').textContent=me.no||'';$('#roleChip').textContent=me.roleName;xCard(me);
  $('#payV').innerHTML=me.exempt?`<span style="color:light-dark(#137a35,#5fd98a)">${I('check')} معفى</span>`:me.paid?`<span style="color:light-dark(#137a35,#5fd98a)">${I('check')} مؤدّى</span>`:`<span style="color:light-dark(#b01c22,#ff8a8e)">غير مؤدّى</span>`;
  $('#payD').textContent=me.exempt?`معفى من الواجب · ${me.paidDate}`:me.paid?`${me.paidAmt||PUB.fee} درهم · ${me.paidDate}`:`${PUB.fee} درهم، تُدفع في المقر`;
@@ -1141,7 +1153,9 @@ addEventListener('scroll',()=>document.body.classList.toggle('xsc',scrollY>40),{
 xInit();
 
 /* ---------- member card ---------- */
-function xCard(me){$('#meCin').textContent=me.cin||'—';$('#meNo').textContent=me.no?String(me.no):'—';
+function xFit(){const el=$('#meName');if(!el||!el.clientWidth)return;let f=26;el.style.fontSize=f+'px';while(el.scrollWidth>el.clientWidth+1&&f>11){f-=.5;el.style.fontSize=f+'px'}}
+try{new ResizeObserver(xFit).observe($('#meName'))}catch(e){}
+function xCard(me){setTimeout(xFit,0);$('#meCin').textContent=me.cin||'—';$('#meNo').textContent=me.no?String(me.no):'—';
   $('#cinEdit').hidden=!!me.cin;$('#cinEdit').textContent=me.cin?'تعديل رقم البطاقة الوطنية':'أضف رقم بطاقتك الوطنية إلى البطاقة';
  const q=$('#cardQr');if(!me.card){q.innerHTML='';q.hidden=true;return}q.hidden=false;
  lib('qr').then(()=>{const c=qrcode(0,'M');c.addData(me.card);c.make();q.innerHTML=c.createSvgTag({cellSize:4,margin:0,scalable:true})}).catch(()=>{q.hidden=true})}
