@@ -437,7 +437,7 @@ html[dir=ltr] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-se
   <div id="file"></div>
   <button class="btn g w" id="fixOpen"><svg class="i"><use href="#i-edit"/></svg>طلب تصحيح معلومة</button>
   <button class="btn g w" id="chgBtn" style="margin-top:10px">🔑 غيّر رمزي</button>
-  <button class="btn g w" id="logoutAll" style="margin-top:10px">🔒 الخروج من جميع الأجهزة الأخرى</button>   <button class="btn g w" id="logout" style="margin-top:10px"><svg class="i"><use href="#i-out"/></svg>خروج</button>
+  <button class="btn g w" id="logoutAll" style="margin-top:10px">🔒 الخروج من جميع الأجهزة الأخرى</button>   <button class="btn g w" id="logout" style="margin-top:10px"><svg class="i"><use href="#i-out"/></svg>خروج</button>   <a href="#" class="ppLink" style="display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--navy);text-decoration:underline">سياسة الخصوصية</a>
  </div>
 </section>
 <section class="view" id="v-branch">
@@ -554,7 +554,7 @@ $('#chgBtn').onclick=()=>{openSheet(`<h3 style="font-size:19px">غيّر رمز�
  $('#chgF').onsubmit=e=>{e.preventDefault();const o=$('#cOld').value.trim(),n=$('#cNew').value.trim(),n2=$('#cNew2').value.trim();
   if(!/^[A-Za-z0-9]{6,20}$/.test(n))return toast('يجب أن يتكون الرمز من 6 إلى 20 حرفًا أو رقمًا',true);if(n!==n2)return toast('الرمزان الجديدان غير متطابقين',true);
   const b=$('#chgGo');b.classList.add('loading');api('changeCode',token,o,n).then(()=>{sheet.classList.remove('on');toast('تم تغيير الرمز ✓ استعمل الرمز الجديد من الآن')}).catch(e=>{b.classList.remove('loading');fail(e)})}};
-$('#ppOpen').onclick=e=>{e.preventDefault();openSheet(PPH)}; $('#logoutAll').onclick=()=>{api('logoutAll',token).then(n=>toast('تم إنهاء الجلسات على الأجهزة الأخرى ✓')).catch(fail)}; $('#logout').onclick=()=>{api('logout',token).catch(()=>{});setMe(null);scrollTo(0,0)};
+document.querySelectorAll('#ppOpen,.ppLink').forEach(a=>a.onclick=e=>{e.preventDefault();openSheet(PPH)}); $('#logoutAll').onclick=()=>{api('logoutAll',token).then(n=>toast('تم إنهاء الجلسات على الأجهزة الأخرى ✓')).catch(fail)}; $('#logout').onclick=()=>{api('logout',token).catch(()=>{});setMe(null);scrollTo(0,0)};
 $('#fixOpen').onclick=()=>{openSheet(`<form class="form" id="fixForm"><h3 style="font-size:19px">طلب تصحيح معلومة</h3><div class="mute">سيتحقق المكتب ويصحّحها.</div><label for="fixF">المعلومة</label><select id="fixF">${ME.file.flatMap(f=>f[1]).map(r=>`<option>${esc(r[0])}</option>`).join('')}</select><label for="fixV">الصحيح هو</label><input id="fixV" required><button class="btn w" style="margin-top:14px">أرسل الطلب</button></form>`);
  $('#fixForm').onsubmit=e=>{e.preventDefault();api('requestFix',token,$('#fixF').value,$('#fixV').value).then(()=>{closeSheet();toast('توصّل المكتب بالطلب')}).catch(fail)}};
 
