@@ -323,7 +323,7 @@ html[dir=ltr] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-se
 .brd .br{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.brd .br b{flex:1;font-size:14px}.brd .rk{width:28px;text-align:center;font-weight:800}
 </style>
 <style id="xcard">
-.xcard{background:#fff;color:#0a1033;aspect-ratio:1.586;border-radius:16px;padding:14px 16px 0;display:grid;grid-template-rows:auto 1fr auto auto;gap:6px;overflow:hidden;position:relative;box-shadow:0 22px 50px rgba(0,0,0,.45);border:0;container-type:inline-size}
+.xcard{background:#fff;color:#0a1033;aspect-ratio:1.586;border-radius:16px;padding:14px 16px 0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:6px;width:100%;overflow:hidden;position:relative;box-shadow:0 22px 50px rgba(0,0,0,.45);border:0;container-type:inline-size}
 .xcard::before,.xcard::after{display:none}
 .xc-str{position:absolute;top:-34px;inset-inline-end:-46px;width:180px;height:104px;transform:rotate(-24deg);background:linear-gradient(180deg,transparent 0 22%,#e3161f 22% 34%,transparent 34% 42%,#ffd21f 42% 54%,transparent 54% 62%,#1f9e46 62% 74%,transparent 74%);pointer-events:none}
 html[dir=ltr] .xc-str{transform:rotate(24deg)}
@@ -1154,7 +1154,7 @@ xInit();
 
 /* ---------- member card ---------- */
 function xFit(){const el=$('#meName');if(!el||!el.clientWidth)return;let f=26;el.style.fontSize=f+'px';while(el.scrollWidth>el.clientWidth+1&&f>11){f-=.5;el.style.fontSize=f+'px'}}
-try{new ResizeObserver(xFit).observe($('#meName'))}catch(e){}
+try{let rq=0;new ResizeObserver(()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(xFit)}).observe($('.xcard'))}catch(e){}
 function xCard(me){setTimeout(xFit,0);$('#meCin').textContent=me.cin||'—';$('#meNo').textContent=me.no?String(me.no):'—';
   $('#cinEdit').hidden=!!me.cin;$('#cinEdit').textContent=me.cin?'تعديل رقم البطاقة الوطنية':'أضف رقم بطاقتك الوطنية إلى البطاقة';
  const q=$('#cardQr');if(!me.card){q.innerHTML='';q.hidden=true;return}q.hidden=false;
